@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>renzx dev</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 30px 20px;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(120,80,255,0.25), transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -60%);
+    filter: blur(40px);
+    z-index: 0;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; transform: translate(-50%, -60%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -60%) scale(1.15); }
+  }
+
+  .container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+
+  .avatar-wrap {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    padding: 4px;
+    background: conic-gradient(from 0deg, #7b5cff, #00e0ff, #ff5cc8, #7b5cff);
+    animation: spinRing 6s linear infinite;
+    z-index: 2;
+  }
+
+  @keyframes spinRing { to { transform: rotate(360deg); } }
+
+  .avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: #000;
+    animation: spinRing 6s linear infinite reverse;
+  }
+
+  .avatar-glow {
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(123,92,255,0.5), transparent 70%);
+    filter: blur(15px);
+    z-index: -1;
+  }
+
+  .circular-text {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: spin 25s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .circular-text svg { width: 100%; height: 100%; }
+
+  .circular-text text {
+    fill: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 7px;
+    text-transform: uppercase;
+  }
+
+  /* ===== TEXT REDUP DI ATAS TOMBOL MUSIK ===== */
+  .subtext {
+    margin-top: 4px;
+    margin-bottom: 10px;
+    color: #ffffff;
+    opacity: 0.35;
+    font-size: 15px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    user-select: none;
+    z-index: 1;
+    text-align: center;
+    font-weight: 500;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+
+  /* Tombol musik */
+  .music-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 26px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50px;
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    z-index: 1;
+  }
+
+  .music-btn:hover {
+    background: rgba(123,92,255,0.2);
+    border-color: rgba(123,92,255,0.6);
+    box-shadow: 0 0 20px rgba(123,92,255,0.4);
+    transform: translateY(-2px);
+  }
+
+  .music-btn.playing {
+    border-color: #7b5cff;
+    box-shadow: 0 0 25px rgba(123,92,255,0.6);
+  }
+
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 16px;
+  }
+
+  .bars span {
+    width: 3px;
+    height: 5px;
+    background: #fff;
+    border-radius: 2px;
+  }
+
+  .music-btn.playing .bars span {
+    animation: eq 0.8s ease-in-out infinite;
+  }
+
+  .music-btn.playing .bars span:nth-child(1) { animation-delay: 0s; }
+  .music-btn.playing .bars span:nth-child(2) { animation-delay: 0.2s; }
+  .music-btn.playing .bars span:nth-child(3) { animation-delay: 0.4s; }
+  .music-btn.playing .bars span:nth-child(4) { animation-delay: 0.1s; }
+
+  @keyframes eq {
+    0%, 100% { height: 5px; }
+    50% { height: 16px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="avatar-wrap">
+      <div class="avatar-glow"></div>
+      <img 
+        class="avatar" 
+        src="https://cdn.phototourl.com/anon/2026-11-13-3dc330f2-3bfb-4fc2-bd26-24dc6eb1f9ce.jpg" 
+        alt="avatar"
+      >
+    </div>
+
+    <div class="circular-text">
+      <svg viewBox="0 0 320 320">
+        <defs>
+          <path id="circlePath" 
+            d="M 160,160 m -130,0 a 130,130 0 1,1 260,0 a 130,130 0 1,1 -260,0" />
+        </defs>
+        <text>
+          <textPath href="#circlePath" startOffset="0%">
+            RENZX DEV • RENZX DEV • RENZX DEV • 
+          </textPath>
+        </text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ===== TEXT REDUP (DI ATAS TOMBOL MUSIK) ===== -->
+  <p class="subtext">REDUP AJA</p>
+
+  <!-- Tombol musik -->
+  <button class="music-btn" id="musicBtn">
+    <div class="bars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <span id="btnLabel">Play Musik</span>
+  </button>
+
+  <audio id="audio" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+<script>
+  const btn = document.getElementById('musicBtn');
+  const audio = document.getElementById('audio');
+  const label = document.getElementById('btnLabel');
+
+  btn.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play();
+      btn.classList.add('playing');
+      label.textContent = 'Pause Musik';
+    } else {
+      audio.pause();
+      btn.classList.remove('playing');
+      label.textContent = 'Play Musik';
+    }
+  });
+</script>
+
+</body>
+</html>
